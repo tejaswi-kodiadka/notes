@@ -1,0 +1,143 @@
+\chapter{Exponentials and One-Parameter Subgroups}
+
+\section{Matrix Exponential and Logarithm}
+
+We define the exponential and logarithm functions for matrices using their power series.
+Throught this section, we assume \(\K=\R\text{ or }\C\).
+\\
+
+The {\it exponential function} is, \(\exp:M_n(\K)\longrightarrow GL_n(\K)\);
+\[ \exp(A)=\sum_{n\ge0}\frac{1}{n!}A^n=I+A+\frac{1}{2!}A^2+\frac{1}{3!}A^3+\cdots \]
+
+\begin{proposition}
+  Let \(A\in M_n(\K)\).
+  \begin{itemize}
+    \item[\((i)\)] For \(u,v\in\C, \exp((u+v)A)=\exp(uA)\exp(vA)\).
+    \item[\((ii)\)] \(\exp(A)^{-1}=\exp(-A).\)
+    \item[\((iii)\)] If \(B\in M_n(\K)\) commutes with \(A\), then \(\exp(A+B)=\exp(A)\exp(B)\).
+      \\
+  \end{itemize}
+\end{proposition}
+
+We define the {\it logarithm function} by
+\[ \log:N_{M_n(\K)}(I;1)\longrightarrow M_n(\K); \]
+\[ \log(A)=\sum_{n\ge1}\frac{(-1)^{n-1}}{n}(A-I)^n \]
+\\
+
+\begin{proposition}
+  The \(\exp\) and \(\log\) functions satisfy
+  \begin{itemize}
+    \item[\((i)\)] if \(||A-I||<1\), then \(\exp(\log(A))=A\);
+    \item[\((ii)\)] if \(||exp(B)-I||<1\), then \(\log(\exp(B))=B\).
+  \end{itemize}
+\end{proposition}
+
+The functions \(\exp\) and \(\log\) are continuous and in fact infinitely differentiable
+on their domains. By continuity of \(\exp\) at \(O\), there is a \(\delta_1>0\) such that
+\[ N_{M_n(\K)}(O;r)\subseteq\exp^{-1}N_{GL_n(\K)}(I;1). \]
+Since \(\exp N_{M_n(\K)}(O;r)\subseteq N_{M_n(\K)}(I;e^r-1)\), we can take \(\delta_1=\log 2\).
+Hence we have the following result. \\
+
+\begin{proposition}
+  The exponential function \(\exp\) is injective when restricted to the open subset
+  \(N_{M_n(\K)}(O;\log2)\subseteq M_n(\K)\). Hence it is locally a diffeomorphism at \(O\) with the
+  local inverse \(\log\).
+\end{proposition}
+
+\section{Differential Equations in Matrices}
+
+\begin{definition}
+  A {\it differentiable curve} in \(M_n(\K)\) is a function \(\alpha:(a,b)\longrightarrow M_n(\K)\)
+  for which the derivative \(\alpha'(t)\) exists for each \(t\in(a.b)\). Here \(\alpha'(t)\)
+  is defined as an element of \(M_n(\K)\) by
+  \[ \alpha'(t)=\lim_{s\rightarrow t}\frac{1}{(s-t)}(\alpha(s)-\alpha(t)), \]
+  provided that the limit exists.
+\end{definition}
+
+Consider the first order differential equation \(\alpha'(t)=\alpha(t)A\), where \(\alpha\)
+is assumed to be a differentiable curve. \\
+
+\begin{theorem}
+  For \(A,C\in M_n(\R)\) with \(A\) non-zero, and \(a<0<b\), the differential equation
+  \(\alpha'(t)=\alpha(t)A\), has a unique solution \(\alpha:(a.b)\longrightarrow M_n(\R)\)
+  for which \(\alpha(0)=C\). Furthermore, if \(C\) is invertible, then so is \(\alpha(t)\) for
+  \(t\in(a,b)\).
+\label{thm:exp}
+\end{theorem}
+
+\begin{proof}
+Consider the function \(\alpha:(a,b)\longrightarrow M_n(\R)\); \(\alpha(t)=\exp(tA)\).
+It is differentiable with
+\[ \alpha'(t)=\sum{k\ge1}\frac{t^{k-1}}{(k-1)!}A^k=A\exp(tA) \]
+Hence \(\alpha\) satisfies the differential equation with boundary condition \(\alpha(0)=I\).
+Clearly, \(\alpha(t)=C\exp(tA)\) is one solution to \(\alpha(0)=0\). If \(\beta\) is another
+such solution, then \(\gamma(t)=\beta(t)\exp(-tA)\) satisfies
+
+\begin{eqnarray*}
+  \gamma'(t) &=& \beta'(t)\exp(-tA)+\beta(t)\exp(-tA)(-A) \\
+             &=& \beta(t)A\exp(-tA)-\beta(t)A\exp(-tA) \\
+             &=& O.
+\end{eqnarray*}
+
+Hence \(\gamma\) is a constant function with \(\gamma(t)=\gamma(0)=C\). Thus
+\(\beta(t)=C\exp(tA)=\alpha(t)\).
+\end{proof}
+
+\section{One Parameter Subgroups in Matrix Groups}
+
+\begin{definition}
+  A {\it differentiable curve} is \(G\) is a function \(\gamma:(a,b)\longrightarrow G\)
+  for which derivative \(\gamma'(t)\) exists at each \(t\in(a.b)\).
+\end{definition}
+We usually assume that \(a<0<b\) when considering such curves.
+Now suppose that \(\varepsilon>0\) or \(\varepsilon=\infty\). \\
+
+\begin{definition}
+  A {\it one-parameter subgroup} in \(G\) is a continuous function \(\gamma:(-\varepsilon,\varepsilon)\longrightarrow G\)
+  which is differentiable at 0 and also satisfies \(\gamma(s+t)=\gamma(s)\gamma(t)\)
+  whenever \(s,t,s+t\in(-\varepsilon,\varepsilon)\). If \(\varepsilon=\infty\), then \(\gamma:\R\longrightarrow G\)
+  is called a {\it one-parameter subgroup} of \(G\). \\
+\end{definition}
+
+\begin{proposition}
+  Let \(\gamma:(-\varepsilon,\varepsilon)\longrightarrow G\) be a one-parameter semigroup.
+  Then for every \(t\in(-\varepsilon,\varepsilon)\), \(\gamma\) is differentiable at \(t\),
+  and
+  \[ \gamma'(t)=\gamma'(0)\gamma(t)=\gamma(t)\gamma(0). \] 
+\end{proposition}
+
+\begin{proposition}
+  Let \(\gamma:(-\varepsilon,\varepsilon)\longrightarrow G\) be a one-parameter semigroup.
+  Then there is a unique extension to a one-parameter group
+  \(\tilde{\gamma}:\R\longrightarrow G\).
+\end{proposition}
+
+\begin{proof}
+  Let \(t\in\R\). Then for a large enough natural number \(m\), \(t/m\) \(\in(-\varepsilon,\varepsilon)\),
+  hence \(\gamma(t/m),\gamma(t/m)^m\in G\). Similarly for a second natural number \(n\),
+  \(\gamma(t/n),\gamma(t/n)^n\in G\). Since \(mn\ge m\) and \(mn\ge n\), we also have \(t/mn\) \(\in(-\varepsilon,\varepsilon)\).
+  Therefore,
+  \begin{eqnarray*}
+    \gamma(t/n)^n &=& \gamma(mt/mn) \\
+                  &=& \gamma(t/mn)^{mn} \\
+                  &=& \gamma(nt/mn)^m \\
+                  &=& \gamma(t/m)^m
+  \end{eqnarray*}
+  Thus \(\gamma(t/n)^n=\gamma(t/m)^m\). This defines a function
+  \[ \tilde{\gamma}:\R\longrightarrow G;\hspace{10px} \tilde{\gamma}(t)=\gamma(t/n)^n \]
+  for large n. It is easy to see that \(\tilde{\gamma}\) is an one-parameter subgroup in \(G\).
+  \\
+\end{proof}
+
+\begin{theorem}
+  Let \(\gamma:\R\longrightarrow G\) be a one-parameter group in \(G\). Then it has the
+  form \(\gamma(t)=\exp(tA)\) for some \(A\in M_n(\K)\).
+\end{theorem}
+
+\begin{proof}
+  Let \(A=\gamma'(0)\). Since \(\gamma\) satisfies the differential equation \(\gamma'(t)=\gamma(t)A\),
+  \(\gamma(0)=A\), by Theorem \ref{thm:exp}, this equation has a unique
+  solution \(\gamma(t)=\exp(tA)\).
+\end{proof}
+
+\[ \blacktriangle \blacktriangledown \blacktriangle \]

@@ -1,0 +1,39 @@
+\documentclass[a4paper,11pt]{report}
+
+\input{../preamble.tex}
+
+\usepackage{
+  tikz,
+  tkz-euclide,
+  tikz-3dplot,
+}
+
+\def\F{\mathbb{F}}
+\def\Ps{\mathbb{P}}
+
+\renewcommand\bibname{References}
+
+\title{\Huge\textbf{Affine and Projective Geometry}}
+\author{Tejaswi Kodiadka\\ Supervisor : Prof. Steven Spallone}
+\date{Summer 2025}
+
+\begin{document}
+
+\maketitle
+
+\pagenumbering{roman}
+
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic}
+
+\input{chapters/quadratic.tex}
+\input{chapters/affine.tex}
+\input{chapters/projective.tex}
+
+\nocite{beg, audin, shirali}
+\bibliographystyle{amsalpha}
+\bibliography{ref}
+
+\end{document}

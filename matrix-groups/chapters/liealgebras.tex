@@ -1,0 +1,513 @@
+\chapter{Lie Algebras and Tangent Spaces}
+
+\section{Lie Algebras}
+
+\begin{definition}
+  A {\it Lie algebra over \(\K\)} consists of a vector space \(\mathfrak{a}\) over a field
+  \(\K\), together with a bilinear map \([\hspace{2px},]:\mathfrak{a}\times\mathfrak{a}\longrightarrow\mathfrak{a}\)
+  called the {\it Lie bracket}, such that for \(x,y,z\in\mathfrak{a}\),
+  \begin{eqnarray*}
+    &[x,y]=-[y,x], \\
+    \text{and } &[x,[y,z]]+[y,[x,z]]+[z,[x,y]]=0
+  \end{eqnarray*}
+\end{definition}
+
+Given two matrices \(A,B\in M_n(\K)\), their {\it commutator} is the {\it Lie Bracket}
+is the matrix \([A,B]=AB-BA\). This defines a bilinear function
+\[ [\hspace{2px},]:M_n(\K)\times M_n(\K)\longrightarrow M_n(\K);\hspace{10px} (A,B)\mapsto [A,B] \]
+which easily satisfies the definition. Hence \(M_n(\K)\) is a Lie algebra over \(\K\) with
+the commutator as it's Lie bracket.
+
+If all brackets in a Lie algebra are trivial, it is called {\it abelian}.
+We further devolop some of the basic algebraic notions of Lie algebra theory, analogous
+to the basic theory of groups and rings. \\
+
+\begin{definition}
+  If \(\mathfrak{a}\) is a Lie algebra over \(\K\), then a subspace \(\mathfrak{b}\subseteq\mathfrak{a}\)
+  is a {\it Lie subalgebra} of \(\mathfrak{a}\) if it is closed under the Lie bracket, that is,
+  whenever \(x,y\in\mathfrak{b}\), \([x,y]\in\mathfrak{b}\); we write \(\mathfrak{b}\le\mathfrak{a}\).
+\end{definition}
+
+\(\mathfrak{a}\) is a Lie subalgebra of itself, and so is \(\{0\}\). \\
+
+\begin{definition}
+  If \(\mathfrak{a}\) is a Lie algebra over \(\K\), then a vector subspace \(\mathfrak{n}\subseteq\mathfrak{a}\)
+  is a {\it Lie ideal} of \(\mathfrak{a}\), given \([z,x]\in\mathfrak{n}\) for all
+  \(z\in\mathfrak{n}\) and \(x\in\mathfrak{a}\); we then write \(\mathfrak{n}\vartriangleleft\mathfrak{a}\).
+\end{definition}
+
+A Lie ideal is {\it proper} if \(\mathfrak{n}\ne\mathfrak{a}\), and is {\it non-trivial}
+if \(\mathfrak{n}\ne 0\). \\
+
+\begin{definition}
+  The {\it centre} of \(\mathfrak{a}\) is the subset
+  \[ z(\mathfrak{a})=\{z\in\mathfrak{a}:\forall x\in\mathfrak{a}, [z,x]=0\} \]
+\end{definition}
+
+\begin{definition}
+  The {\it derived subalgebra} \(\mathfrak{a}'\le\mathfrak{a}\) is the vector subspace
+  spanned by all the brackets \([x,y]\), \(x,y\in\mathfrak{a}\).
+  \\
+\end{definition}
+
+\begin{proposition}
+  \(z(\mathfrak{a})\) and \(\mathfrak{a}'\) are Lie ideals of \(\mathfrak{a}\).
+\end{proposition}
+
+\begin{proof}
+  It is easy to see that \(z(\mathfrak{a})\) is a vecotr subspace. For \(y\in z(\mathfrak{a})\)
+  and \(x\in \mathfrak{a}\), \([x,y]=0\), hence \(z(\mathfrak{a})\vartriangleleft\mathfrak{a}\).
+
+  For \(\mathfrak{a}'\), if \(x,y,z\in\mathfrak{a}\) then \([x,[y,z]]\in\mathfrak{a}'\), so
+  \(\mathfrak{a}'\vartriangleleft\mathfrak{a}\).
+
+
+\end{proof}
+
+\begin{definition}
+  A Lie algebra is simple if every proper ideal of the Lie algebra is trivial.
+  \\
+\end{definition}
+
+\begin{definition}
+  Let \(\mathfrak{g},\mathfrak{h}\) be Lie algebras. A linear transformation \(\phi:\mathfrak{g}\longrightarrow\mathfrak{h}\)
+  is a {\it homomorphism of Lie algebras} is for all \(x,y\in\mathfrak{g}\),
+  \(\phi([x,y])=[\phi(x),\phi(y)]\).
+  \\
+\end{definition}
+
+\begin{proposition}
+  Let \(\phi:\mathfrak{a}\longrightarrow\mathfrak{b}\) be a homomorphism of Lie algebras. Then
+  \(\text{ker }\phi\vartriangleleft\mathfrak{a}\) and there is an isomorphism \(\text{im }\phi\cong\mathfrak{a}/\text{ker }\phi\).
+\end{proposition}
+
+\section{Curves and Tangent Spaces}
+
+Throughout this section, let \(G\subseteq GL_n(\K)\) be a matrix group. \\
+
+\begin{definition}
+  The {\it tangent space} to \(G\) at \(U\in G\) is
+  \[ T_UG={\gamma'(0)\in M_n(\K):\gamma\text{ is a differentiable curve in }G\text{ with }\gamma(0)=U} \]
+\end{definition}
+
+\begin{proposition}
+  \(T_UG\) is a real vector subspace of \(M_n(\K)\).
+\end{proposition}
+
+\begin{proof}
+  Suppose \(\alpha,\beta\) are differentiable curves in \(G\) for which\(\alpha(0)=\beta(0)=U\).
+  Then
+  \[ \gamma:\text{dom }\alpha\cap\text{dom }\beta\longrightarrow G;\hspace{10px}\gamma(t)=\alpha(t)U^{-1}\beta(t) \]
+  is also a differentiable curve in \(G\) with \(\gamma(0)=U\). Now,
+  \[ \gamma'(t)=\alpha'(t)U^{-1}\beta(t)+\alpha(t)U^{-1}\beta'(t) \]
+  Hence \(\gamma'(0)=\alpha'(0)+\beta'(0)\), which shows that \(T_UG\) is closed under addition.
+
+  Similarly, if \(r\in\R\) and \(\alpha\) is a differentiable curve in \(G\) with \(\alpha(0)=U\),
+  then \(\eta(t)=\alpha(rt)\) defines another such curve. Since \(\eta'(0)=r\alpha'(0)\),
+  we see that \(T_UG\) is closed under real scaler multiplication. \\
+\end{proof}
+
+\begin{definition}
+  The {\it dimension} of a real matrix group \(G\) is \(\text{dim }G=\text{dim}_{\R}T_IG\).
+  If \(G\) is complex, then its {\it complex dimension} is \(\text{dim}_{\C}G=\text{dim}_{\C}T_IG\).
+\end{definition}
+
+We denote \(T_IG=\mathfrak{g}\). In fact, \(\mathfrak{g}\) has the algebraiic structure of a
+real Lie algebra. \\
+
+\begin{theorem}
+  If \(G\) is a matrix subgroup, then \(\mathfrak{g}=T_IG\) is a real Lie subalgebra of
+  \(M_n(\K)\). If \(G\) is complex matrix subgroup and \(\mathfrak{g}\) is a subspace of \(M_n(\C)\),
+  then \(\mathfrak{g}\) is a complex Lie subalgebra.
+  \label{thm:lie}
+\end{theorem}
+
+\begin{proof}
+  We will show that for differentiable curves \(\alpha,\beta\) in \(G\) which satisfy
+  \(\alpha(0)=\beta(0)=I_n\), there is another such curve \(\gamma\) with \(\gamma'(0)=[\alpha'(0),\beta'(0)]\).
+
+  Consider the function
+  \[ F:\text{dom }\alpha\times\text{dom }\beta\longrightarrow G;\hspace{10px}F(s,t)=\alpha(s)\beta(t)\alpha(s)^{-1}. \]
+  This curve is clearly continuous and differentiable with respect to each of the variables
+  \(s\) and \(t\). For each \(s\in\text{dom }\alpha\), the function \(F(s,\hspace{3px}):\text{dom }\beta\longrightarrow G\)
+  is a differentiable curve in \(G\) with \(F(s,0)=I_n\). On differentiating we find
+  \[\frac{\text{d}}{\text{d}t|}_{t=0}F(s,t)=\alpha(s)\beta'(0)\alpha(s)^{-1}, \]
+  and so \(\alpha(s)\beta'(0)\alpha(s)^{-1} \in \mathfrak{g}\). Since \(\mathfrak{g}\) is a
+  closed subspace of \(M_n(\K)\), whenever this limit exists, we also have
+  \[ \lim_{s\rightarrow 0}\frac{1}{s}(\alpha(s)\beta'(0)\alpha(s)^{-1}-\beta'(0))\in\mathfrak{g}. \]
+  Using the matrix rule for differentiating an inverse, we have
+
+  \begin{eqnarray*}
+    \lim_{s\rightarrow0}\frac{1}{s}(\alpha(s)\beta'(0)\alpha(s)^{-1}-\beta'(0))
+    &=& \frac{\text{d}}{\text{d}s|}_{s=0} \alpha(s)\beta'(0)\alpha(s)^{-1} \\
+    &=& \alpha'(0)\beta'(0)\alpha(0)-\alpha(0)\beta'(0)\alpha(0)^{-1}\alpha'(0)\alpha(0)^{-1} \\
+    &=& \alpha'(0)\beta'(0)-\beta'(0)\alpha'(0) \\
+    &=& [\alpha'(0),\beta'(0)]
+  \end{eqnarray*}
+
+  Hence \([\alpha'(0),\beta'(0)]\) must be the form \(\gamma'(0)\) for some differentiable curve.
+\end{proof}
+
+So for each matrix group \(G\) there is a Lie algebra \(\mathfrak{g}=T_IG\). A suitable type
+of homomorphism \(G\longrightarrow H\) between matrix groups gives rise to a linear
+transfromation \(\mathfrak{g}\longrightarrow\mathfrak{h}\) which is a homomorphism of Lie
+algebras. \\
+
+\begin{definition}
+  Let \(G,H\) be matrix groups, and \(\varphi:G\longrightarrow H\) be a continuous map.
+  Then \(\varphi\) is said to be a {\it differentiable map} if, for every differentiable curve
+  \(\gamma:(a,b)\longrightarrow G\), the curve \(\varphi\circ\gamma:(a,b)\longrightarrow H\)
+  is differentiable and has derivative \((\varphi\circ\gamma)'(t)=\frac{\text{d}}{\text{d}t}\varphi(\gamma(t))\);
+  and if two differentiable curves satisfy \(\alpha(0)=\beta(0)\), and \(\alpha'(0)=\beta'(0)\),
+  then \((\varphi\circ\alpha)'(0)=(\varphi\circ\beta)'(0)\).
+\end{definition}
+
+A differentiable map which is alsp a group homomorphism is called a {\it differential homomorphism}.
+A continuous homomorphism of matrix groups that is also differentiable is called a {\it Lie homomorphism}.
+\\
+
+\begin{proposition}
+  Let \(G,H,K\) be matrix groups with \(\varphi:G\longrightarrow H\) and \(\theta:H\longrightarrow K\)
+  differential homomorphisms. Then,
+  \begin{itemize}
+    \item[\((i)\)] for each \(A\in G\), there is a real linear transformation \(\text{d}\varphi_A:T_AG\longrightarrow T_{\varphi(A)}H\)
+      given by \(\text{d}\varphi_A(\gamma'(0))=(\varphi\circ\gamma)'(0)\), for every differentiable
+      curve \(\gamma:(a,b)\longrightarrow G\) with \(\gamma(0)=A\);
+    \item[\((ii)\)] we have \(\text{d}\theta_{\varphi(A)}\circ\text{d}\varphi_A=\text{d}(\theta\circ\varphi)_A\);
+    \item[\((iii)\)] for the identity map \(Id_G\), \(\text{d}Id_G=Id_{T_AG}\). \\
+  \end{itemize}
+\end{proposition}
+
+\begin{theorem}
+  Let \(G,H\) be matrix groups and \(\varphi:G\longrightarrow H\) be a differential homomorphism.
+  The the derivative \(\text{d}\varphi:\mathfrak{g}\longrightarrow\mathfrak{h}\) is a
+  homomorphism of Lie algebras.
+  \label{thm:lie2}
+\end{theorem}
+
+\begin{proof}
+  Following the ideas and notations from the proof of theorem \ref{thm:lie},for
+  differentiable curves \(\alpha,\beta\) in \(G\) with \(\alpha(0)=\beta(0)=I\), we can use
+  the composite function \(\varphi\circ F\) given by
+  \[ \varphi\circ F(s,t)=\varphi(F(s,t))=\varphi(\alpha(s))\varphi(\beta(s))\varphi(\alpha(s))^{-1} \]
+  t0 deduce that
+  \[\text{d}\varphi\left([\alpha'(0),\beta'(0)]\right)=[\text{d}\varphi(\alpha'(0)),\text{d}\varphi(\beta'(0))]. \]
+\end{proof}
+
+\section{Lie Algebras of Some Matrix Groups}
+
+Here we determine the Lie algebras of some important familes of matrix
+groups.
+
+\begin{enumerate}
+  \item {\bf General Linear Group}
+
+    For \(A\in M_n(\R)\) and \(\varepsilon>0\) there is  differentiable curve
+    \[ \alpha:(-\varepsilon,\varepsilon)\longrightarrow M_n(\R);\hspace{10px}\alpha(t)=I+tA. \]
+    For \(t\ne0\), the roots of the equation \(\text{det }(t^{-1}I+A)=0\) are of the form
+    \(t=-1/\lambda\) where \(\lambda\) is a non-zero eigenvalue of \(A\). Hence if
+    \[ \varepsilon<\text{min}\left\{\frac{1}{|\lambda|}:\lambda\text{ is a non-zero eigenvalue of }A\right\}, \]
+    then \(\text{im }\alpha\subseteq GL_n(\R)\), so we will view \(\alpha\) as a function
+    \(\alpha:(-\varepsilon,\varepsilon)\longrightarrow GL_n(\R)\). Calculating the derivative
+    we find that \(\alpha'(t)=A\), hence \(\alpha'(0)=A\). This shows that \(A\in T_IGL_n(\R)\).
+    Since \(A\in M_n(\R)\) was arbitrary, we have
+    \begin{eqnarray*}
+      &\mathfrak{gl}_n(\R)=T_IGL_n(\R)=M_n(\R), \\
+      &\text{dim }GL_n(\R)=n^2
+    \end{eqnarray*}
+
+    Similarly,
+    \begin{eqnarray*}
+      &\mathfrak{gl}_n(\C)=T_IGL_n(\C)=M_n(\C), \\
+      &\text{dim}_{\C}GL_n(\C)=n^2 \\
+      &\text{dim }GL_n(\C)=2n^2
+    \end{eqnarray*}
+
+  \item {\bf Special Linear Group}
+
+    For \(SL_n(\R)\), suppose that \(\alpha:(a,b)\longrightarrow SL_n(\R)\) is a curve
+    lying in \(SL_n(\R)\) and satisfying \(\alpha(0)=I\). For \(t\in(a,b)\) we have \(\text{det }\alpha(t)\),
+    so
+    \[ \frac{\text{d}(\text{det }\alpha(t))}{\text{d}t} = 0. \]
+
+    \begin{lemma}
+      We have
+      \[ \frac{\text{d}(\text{det }\alpha(t))}{\text{d}t} = \text{tr }\alpha'(0). \]
+    \end{lemma}
+
+    \begin{proof}
+      It is easy to verify that
+      \[ \partial(\gamma_1\gamma_2)=(\partial\gamma_1)\gamma_2(0)+\gamma_1(0)\partial\gamma_2. \]
+      Put \(a_{ij}=\alpha(t)_{ij}\) and notice that when \(t=0\), \(a_{ij}=\delta_{ij}\).
+      Let \(C_{ij}\) for the cofactor matrix obtained from \(\alpha(t)\) by deleteing the
+      \(i\)th row and \(j\)th column. Now by expading along the \(n\)th row we obtain
+      \[ \text{det }\alpha(t) = \sum_{j=1}^n (-1)^{n+j}a_{nj}\text{det }C_{nj}. \]
+      Then
+      \begin{eqnarray*}
+        \partial\text{det }\alpha(t) &=& \sum_{j=1}^n (-1)^{n+j}((\partial a_{nj})\text{det }C_{nj}+a_{nj}(\partial\text{det }C_{nj})) \\
+                                     &=& \sum_{j=1}^n (-1)^{n+j}((\partial a_{nj})\text{det }C_{nj}+(\partial\text{det }C_{nn}))
+      \end{eqnarray*}
+      Fot \(t=0\), \(\text{det }C_{nj}=\delta_{jn}\) since \(\alpha(0)=I\), hence
+      \[ \partial\text{det}(\alpha(t))=\partial a_{nn}+\partial\text{det }C_{nn}. \]
+      We can repeat this calculation to obtain
+      \[ \partial\text{det}(\alpha(t)) = \text{tr }\alpha'(0) \]
+    \end{proof}
+
+    So we have \(\text{tr }\alpha'(0)=0\) and hence
+    \[ \mathfrak{sl}_n(\R) = T_ISL_n(\R)\subseteq \text{ker tr}\subseteq M_n(\R). \]
+
+    If \(A\in\text{ker tr}\subseteq M_n(\R)\), the function
+    \[ \alpha:(-\varepsilon,\varepsilon)\longrightarrow M_n(\R);\hspace{5px}\alpha(t)=\exp(tA)=\sum_{k\ge0}\frac{t^k}{k!}A^k \]
+    is defined for every \(\varepsilon>0\) and satisfies the boundary conditions
+    \[ \alpha(0)=I,\hspace{5px}\alpha'(0)=A. \]
+
+    \begin{lemma}
+      For \(A\in M_n(\C)\), \(\det\exp(A)=e^{\text{tr }A}\).
+    \end{lemma}
+
+    Using the lemma we obtain
+    \begin{eqnarray*}
+      &\mathfrak{sl}_n(\R) = T_ISL_n(\R) = \text{ker tr}\subseteq M_n(\R), \\
+      &\dim SL_n(\R) = n^2-1
+    \end{eqnarray*}
+
+    Similarly,
+    \begin{eqnarray*}
+      &\mathfrak{sl}_n(\C)=T_ISL_n(\C)=\text{ker tr}\subseteq M_n(\C), \\
+      &\dim_{\C}SL_n(\C) = n^2-1, \\
+      &\dim SL_n(\C) = 2n^2-2
+    \end{eqnarray*}
+
+  \item {\bf Upper Triangular and Unipotent Groups}
+
+    For \(n\ge 1\), recall the upper triangular and unipotent subgroups \(UT_n(\K)\) and
+    \(SUT_n(\K)\) of \(GL_n(\K)\). Let \(\alpha:(-\varepsilon,\varepsilon)\longrightarrow UT_n(\R)\)
+    be a differential curve with \(\alpha(0)=I\). Then \(\alpha'(t)\) is upper triangular.
+    Moreover, using the argument for \(GL_n(\K)\) we see that given any upper triangular
+    matrix \(A\in M_n(\K)\), there is a curve
+    \[ \alpha:(-\varepsilon,\varepsilon)\longrightarrow UT_n(\K);\hspace{5px} \alpha(t)=I+tA, \]
+    where \(\varepsilon>0\) has to be chosen small and \(\alpha'(0)=A\). Then we have
+    \begin{eqnarray*}
+      &\mathfrak{ut}_n(\K) = \text{ set of upper triangular matrtices in }M_n(\K), \\
+      &\text{dim }UT_n(\K) = \left(\begin{array}{c} n+1 \\ 2 \end{array}\right)\text{dim}_{\R}\K
+    \end{eqnarray*}
+
+    An upper triangular matrix \(A\in M_n(\K)\) is {\it strictly upper triangular} if
+    all its diagonal entries are 0. Then,
+    \begin{eqnarray*}
+      &\mathfrak{sut}_n(\K) = \text{ set of strictly upper triangular matrtices in }M_n(\K), \\
+      &\text{dim }SUT_n(\K) = \left(\begin{array}{c} n \\ 2 \end{array}\right)\text{dim}_{\R}\K
+    \end{eqnarray*}
+
+  \item {\bf Affine Groups}
+
+    Using similar methods to those of \(GL_n(\K)\), we find that
+    \[ aff_n(\K)=\left\{ \left[\begin{array}{cc} A & t \\ 0 & 0 \end{array}\right]:A\in M_n(\K),t\in\K^n\right\}. \]
+
+    Although the \(Trans_n(\K)\) is abelian and hence its Lie algebra \(\mathfrak{trans}_n(\K)\)
+    has trivial bracket, we find that
+    \[
+      \left[
+        \left[\begin{array}{cc}
+            A_1 & t_1 \\
+            0 & 0
+        \end{array}\right],
+        \left[\begin{array}{cc}
+            A_2 & t_2 \\
+            0 & 0
+        \end{array}\right]
+        \right] = 
+        \left[\begin{array}{cc}
+            [A_1A_2] & A_1t_2-A_2t_1 \\
+            0 & 0
+        \end{array}\right]
+    \]
+    This shows that \(\mathfrak{trans}_n(\K)\vartriangleleft\mathfrak{aff}_n(\K)\),
+    which implies that
+    \[ \mathfrak{aff}_n(\K)=\mathfrak{gl}_n(\K)\ltimes\mathfrak{trans}_n(\K). \]
+    To summarise, we have
+    \begin{eqnarray*}
+      \mathfrak{aff}_n(\K) &=& T_I Aff_n(\K) = \mathfrak{gl}_n(\K)\ltimes\mathfrak{trans}_n(\K), \\
+      \text{dim}_{\K}Aff_n(\K) &=& n^2+n \\
+      \text{dim }Aff_n(\K) &=& (n^2+n)\text{dim}_{\R}\K.
+    \end{eqnarray*}
+
+  \item {\bf Orthogonal and Special Orthongonal Groups}
+
+    Given a curve \(\alpha:(a,b)\longrightarrow O(n)\) satisfying \(\alpha(0)=I\) we have
+    \begin{eqnarray*}
+      \frac{\text{d}}{\text{d}t}\alpha(t)^T\alpha(t) &= & O \\
+      \implies \alpha'(t)^T\alpha(t)+\alpha(t)^T\alpha'(t) &=& O \\
+      \implies \alpha'(0)^T+\alpha'(0) &=& O
+    \end{eqnarray*}
+    Thus we must have \(\alpha'(0)^T=-\alpha'(0)\), that is, \(\alpha'(0)\) is skew symmetric.
+    Thus
+    \[ \mathfrak{o}(n)=T_IO(n)\subseteq Sk-Sym_n(\R). \]
+    On the other hand, if \(A\in Sk-Sym_n(\R)\), for \(\varepsilon>0\) we can consider
+    the curve
+    \[ \alpha:(-\varepsilon,\varepsilon)\longrightarrow GL_n(\R);\hspace{5px}\alpha(t)=\exp(tA). \]
+    Then
+    \[ \alpha(t)^T\alpha(t)=\exp(tA)^T\exp(tA)=\exp(tA^T)\exp(tA) =I \]
+    Hence we can view \(\alpha\) as a curve \(\alpha:(-\varepsilon,\varepsilon)\longrightarrow O(n)\).
+    Since \(\alpha'(0)=A\), this shows that \(Sk-Sym_N(\R)\subseteq\mathfrak{o}(n)\).
+
+    Since \(\text{tr }A=0\) in \(A\in Sk-Sym_n(\R)\), \(\det\exp(tA)=1\), so
+    \(\alpha:(-\varepsilon,\varepsilon)\longrightarrow SO(n)\). It is also easy to show
+    that 
+    \[ \dim Sk-Sym_n(\R)=\left(\begin{array}{c} n \\ 2 \end{array}\right). \]
+
+    So summarising,
+    \begin{eqnarray*}
+      &\mathfrak{so}(n)=T_ISO(n)=\mathfrak{o}(n)=T_IO(n)=Sk-Sym_n(\R) \\
+      &\dim SO(n) = \left(\begin{array}{c} n \\ 2 \end{array}\right)
+    \end{eqnarray*}
+
+  \item {\bf Unitary and Special Unitary Groups}
+
+    For a curve \(\alpha\) in \(U(n)\) satisfying \(\alpha(0)=I\), we obtain
+    \[  \alpha'(0)^*+\alpha'(0)=0 \]
+    and so \(\alpha'(0)^*=-\alpha'(0)\), that is, \(\alpha(0)\) is skew hermitian. So
+    \[ \mathfrak{u}(n)=T_IU(n)\subseteq Sk-Herm_n(\C). \]
+
+    Similar to \(O(n)\), we can prove that \(Sk-Herm_n(\C)\subseteq\mathfrak{u}(n)\).
+    Hence,
+    \begin{eqnarray*}
+      &\mathfrak{u}(n) = T_IU(n) - Sk-Herm_n(\C) \\
+      &\dim U(n) = n^2
+    \end{eqnarray*}
+
+    For \(SU(n)\) we have \(\mathfrak{su}(n)\subseteq Sk-Herm_n(\C)\).
+    If \(\eta:(a,b)\longrightarrow SU(n)\) is a curve with \(\eta(0)=I\), then we have
+    \(\text{tr }\eta'(0)=0\).
+    Let \(Sk-Herm^0_n(\C)=\{H\in Sk-Herm_n(\C):\text{tr } H=0\}\). We see that
+    \(\mathfrak{su}(n)\subseteq Sk-Herm_n^0(\C)\). On the other hand, if \(H\in Sk-Herm^0_n(\C)\)
+    then the curve
+    \[ \eta:(-\varepsilon,\varepsilon)\longrightarrow U(n);\hspace{3px}\eta(t)=\exp(tH), \]
+    takes value in \(SU(n)\) and satisfies \(\eta'(0)=H\). Hence
+    \begin{eqnarray*}
+      &\mathfrak{su}(n)=T_ISU(n)\subseteq Sk-Herm^0_n(\C), \\
+      &\dim SU(n) = n^2-1
+    \end{eqnarray*}
+
+  \item {\bf Quaternionic Symplectic Group}
+
+    The Lie algebra of \(Sp(n)\) is
+    \[ \mathfrak{sp}(n) = \{Q\in M_n(\Q):Q^*=-Q\} \]
+    and \(\dim Sp(n)=2n^2+n\).
+
+\end{enumerate}
+
+\section{\(SO(3)\) and \(SU(2)\)}
+
+The lie algebras \(\mathfrak{so}(3)\) and \(\mathfrak{su}(2)\) are both 3-dimensional
+vector spaces, for example with the following bases:
+\[ \mathfrak{so}(3):\hspace{10px}
+  P=
+  \left[\begin{array}{ccc}
+      0 & -1 & 0 \\
+      1 & 0 & 0 \\
+      0 & 0 & 0
+  \end{array}\right],\hspace{10px}
+  Q=
+  \left[\begin{array}{ccc}
+      0 & 0 & -1 \\
+      0 & 0 & 0 \\
+      1 & 0 & 0
+  \end{array}\right],\hspace{10px}
+  R=
+  \left[\begin{array}{ccc}
+      0 & 0 & 0 \\
+      0 & 0 & -1 \\
+      0 & 1 & 0
+  \end{array}\right],
+\]
+\[ \mathfrak{su}(2):\hspace{10px}
+  H=\frac{1}{2}
+  \left[\begin{array}{cc}
+      i & 0 \\
+      0 & -i
+  \end{array}\right],\hspace{10px}
+  E=\frac{1}{2}
+  \left[\begin{array}{cc}
+      0 & 1 \\
+      -1 & 0
+  \end{array}\right],\hspace{10px}
+  F=\frac{1}{2}
+  \left[\begin{array}{cc}
+      0 & i \\
+      i & 0
+  \end{array}\right].
+\]
+
+The non trivial Lie brackets among these are,
+\[ [P,Q]=R,\hspace{5px}[Q,R]=P,\hspace{5px}[R,P]=Q, \]
+\[ [H,E]=F,\hspace{5px}[E,F]=H,\hspace{5px}[F.H]=E. \]
+This implies that the real linear isomorphism \(\varphi:\mathfrak{su}(2)\longrightarrow\mathfrak{so}(3)\);
+\[ \varphi(xH+yE+zF)=xP+yQ+zR \hspace{10px} (x,y,z)\in\R \]
+satisfies \(\varphi([U,V])=[\varphi(U),\varphi(V)]\), so is an isomorphism of real Lie Algebras.
+
+Thus these Lie algebras look the same algebraically. This suggests that there might be a
+close relationships between the groups themselves. Notice also that both \(\mathfrak{su}(2)\)
+and \(\mathfrak{so}(3)\) are isomorphic to \(\R^3\) with the vector cross product as its
+Lie bracket.
+
+Now we will construct a Lie homomorphism \(SU(2)\longrightarrow SO(3)\) whose
+derivative is \(\varphi\). Consider the adjoint action \(Ad\) of \(SU(2)\) on
+\(\mathfrak{su}(2)\) by
+\[ Ad_A(U) = AUA^{-1}=AUA^*;\hspace{5px}(A\in SU(2), U\in\mathfrak{su}(2)). \]
+Then each \(Ad_A\) is a real linear isomorphism \(\mathfrak{su}(2)\longrightarrow\mathfrak{su}(2)\).
+
+We can define a real inner product \((\hspace{3px}|\hspace{3px})\) on \(\mathfrak{su}(2)\) by
+\[ (X|Y)=\text{tr}(XY)\hspace{5px}X,Y\in\mathfrak{su}(2). \]
+The elements
+\[ \hat{H}=\sqrt{2}H,\hat{E}=\sqrt{2}E, \hat{F}=\sqrt{2}F, \]
+form an orthonormal basis of \(\mathfrak{su}(2)\). We can define a real linear transform
+\[ \theta:\R^3\longrightarrow\mathfrak{su}(2);\hspace{5px}\theta(xe_1+ye_2+ze_3)=x\hat{H}+y\hat{E}+x\hat{F}, \]
+which is also an isometry. \\
+
+\begin{proposition}
+  \((\hspace{3px}|\hspace{3px})\) is a real symmetric bilinear form in \(\mathfrak{su}(2)\)
+  which is also positive definite. It is invariant in the sense that
+  \[ ([Z,X]|Y)+(X|[Z,Y])=0. \]
+\end{proposition}
+
+For \(A\in SU(2)\) and \(X,Y\in\mathfrak{su}(2)\),
+\[ (AXA^*|AYA^*)=-\text{tr}(AXYA^*)=(X|Y). \]
+Hence \(Ad_A\) is an orthogonal linear transformation. Using the map \(\theta\) we can identify
+\(\mathfrak{su}(2)\) with \(\R^3\) and \(|)\) with the usua inner product \(\cdot\),
+then each \(Ad_A\) corresponds to an element on \(O(3)\). It is easy to see that the function
+\[ \overline{Ad}:SU(2)\longrightarrow O(3);\hspace{5px}\overline{Ad}(A)=Ad_A\in O(3), \]
+is a continuous homomorphism of groups. \(\overline{Ad}(I)=I\) implies that \(\overline{Ad}(SU(2))\subseteq SO(3)\).
+Hence it is convenient to redfeine \(\overline{Ad}\) by setting
+\[ \overline{Ad}:SU(2)\longrightarrow SO(3);\hspace{5px}\overline{Ad}(A)=Ad_A. \]
+
+\begin{proposition}
+  The continuous homomorphism of matrix groups
+  \[ \overline{Ad}:SU(2)\longrightarrow SO(3);\hspace{5px}\overline{Ad}(A)=Ad_A, \]
+  has \(\text{ker }\overline{Ad}={\pm I}\) and is surjective.
+\end{proposition}
+
+Let \(B\in\mathfrak{su}(2)\). Then starting with the curve
+\[\beta:\R\longrightarrow SU(2);\hspace{5px}\beta(t)=\exp(tB) \]
+we can construct another curve
+\[ \bar{\beta}:\R\longrightarrow SO(3);\hspace{5px}\bar{\beta}(t)=\overline{Ad}_{\beta(t)}. \]
+We can differentiate \(\bar{\beta}\) at \(t=0\) to obtain an element of \(\mathfrak{so}(3)\)
+given by
+\begin{eqnarray*}
+  \bar{\beta}(0)(X) &=& \frac{\text{d}}{\text{d}t}\exp(tB)X\exp(-tB)|_{t=0} \\
+                    &=& BX-XB = [B,X]
+\end{eqnarray*}
+
+The corresponding derivative map is then
+\[ \text{d}\overline{Ad}:\mathfrak{su}(2)\longrightarrow\mathfrak{so}(3);\hspace{5px}\text{d}\overline{Ad}(xH+yE+xF)=xR+yQ+zP. \]
+
+To summarise, we have proved the following important result \\
+
+\begin{theorem}
+  \(\overline{Ad}:SU(2)\longrightarrow SO(3)\) is a surjective Lie homomorphism with
+  \(\text{ker }\overline{Ad}={\pm I}\). Furthermore, the derivative
+  \(\text{d}\overline{Ad}:\mathfrak{su}(2)\longrightarrow\mathfrak{so}(3)\) is an isomorphism
+  of Lie algebras.
+\end{theorem}
+
+\[ \blacktriangle \blacktriangledown \blacktriangle \]

@@ -1,0 +1,321 @@
+\chapter{Lie Groups}
+
+\section{Smooth Manifolds and Tangent Spaces}
+
+\begin{definition}
+  A continuous map \(g:V_1\longrightarrow V_2\) where each \(V_k\subseteq\R^{m_k}\) is open
+  is {\it smooth} if it is infinitely differentiable. A smooth bijection
+  is a {\it diffeomorphism} if its inverse \(g^{-1}:V_2\longrightarrow V_1\) is also smooth.
+\end{definition}
+
+From here, let \(M\) be a seperable Hausdorff space. \\
+
+\begin{definition}
+  If \(U\subseteq M\) and \(V\subseteq\R^n\) are open subsets, a homeomorphism
+  \(f:U\longrightarrow V\) is called a n-chart for \(U\). \\
+\end{definition}
+
+\begin{definition}
+If \(\mathcal{U}=\{U_{\alpha}:\alpha\in A\}\) is an open covering of \(M\) and \(\mathcal{F}=\{f_{\alpha}:U_{\alpha}\longrightarrow V_{\alpha}\}\)
+is a collection of charts, then \(\mathcal{F}\) is called an {\it atlas} for \(M\) if,
+whenever \(U_{\alpha}\cup U_{\beta}\ne\varnothing\),
+\[ f_{\beta}\circ f_{\alpha}^{-1}:f_{\alpha}(U_{\alpha}\cup U_{\beta})\longrightarrow f_{\beta}(U_{\alpha}\cup U_{\beta}) \]
+is a diffeomorphism.
+\end{definition}
+
+We will denote an atlas by \((M,\mathcal{U},\mathcal{F})\) and refer to it as a
+{\it smooth manifold of dimension n}. \\
+
+\begin{definition}
+  Let \((M,\mathcal{U},\mathcal{F})\) and \((M',\mathcal{U}',\mathcal{F}')\) be smooth manifolds.
+  A {\it smooth map} \(h:(M,\mathcal{U},\mathcal{F})\longrightarrow (M',\mathcal{U}',\mathcal{F}') \)
+  is a continuous map \(h:M\longrightarrow M'\) such that for each pair \(\alpha,\alpha'\) with
+  \(h(U_{\alpha})\cup U'_{\alpha'}\ne\varnothing\), the composite
+  \[ f'_{\alpha}\circ h\circ f^{-1}_{\alpha}:f_{\alpha}(h^{-1}U'_{\alpha'})\longrightarrow V'_{\alpha'} \]
+  is smooth. \\
+\end{definition}
+
+\begin{definition}
+  {\it\(\gamma\) is differentiable} at \(t\in(a,b)\) if for every chart \(f:U\longrightarrow V\)
+  with \(\gamma(t)\in U\), the curve \(f\circ\gamma:(a,b)\longrightarrow V\) is differentiable
+  at \(t\in(a,b)\). \(\gamma\) is {\it smooth} at \(t\in(a,b)\) if all the derivatives of
+  \(f\circ\gamma\) exist at \(t\). \\
+\end{definition}
+
+\begin{lemma}
+  Let \(f_0:U_0\longrightarrow V_0\) be a chart with \(\gamma(t)\in U_0\) and suppose that
+  \[ f_0\circ\gamma:(a,b)\cup f_0^{-1}V_0\longrightarrow V_0 \]
+  is differentiable (respectively smooth) at \(t\). Then for any chart \(f:U\longrightarrow V\)
+  with \(\gamma(t)\in U\),
+  \[ f\circ\gamma:(a,b)\cup f^{-1}V\longrightarrow V \]
+  is differentiable (respectively smooth) at \(t\). \\
+\end{lemma}
+
+If \(\gamma(0)=p\) and \(\gamma\) is differentiable at 0, then for any chart
+\(f_0:U_0\longrightarrow V_0\) with \(\gamma(0)\in U_0\), ther e is a derivative vector
+\(v_0=(f\gamma)'(0)\in\R^n\). In passing to another chart \(f:U\longrightarrow V\) with
+\(\gamma(0)\in U\), we have
+\[ (f\gamma)'(0)=\text{Jac}_{ff_0^{-1}}(f_0\gamma(0))(f_0\gamma)'(0). \]
+
+To define the notion of the {\it tangent space} \(T_pM\)to the manifold \(M\) at
+\(p\), we consider pairs of the form \((f\gamma)'(0),f:U\longrightarrow V)\)
+where \(\gamma(0)=p\in U\), and then impose an equivalence relation \(\sim \) under which
+\[ ((f_1\gamma)'(0),f_1:U_1\longrightarrow V_1)\sim((f_2\gamma)'(0),f_2:U_2\longrightarrow V_2) \]
+since
+\[ (f_2\gamma)'(0)=\text{Jac}_{f_2f_1^{-1}}(f_1\gamma(0))(f_1\gamma)'(0). \]
+
+We denote the set of such equivalence classes as \(T_pM\) and we will denote the
+equivalence class of \((v,f:U\longrightarrow V)\) by \([v,f:U\longrightarrow V]\). \\
+
+\begin{proposition}
+  For \(p\in M\), \(T_pM\) is a real vector space of dimension \(n\). \\
+\end{proposition}
+
+Let \(h:(M,\mathcal{U},\mathcal{F})\longrightarrow (M',\mathcal{U}',\mathcal{F}') \) be a
+smooth map between manifolds of dimensions \(n,n'\). For \(p\in M\), consider a pair
+of charts with \(p\in U_{\alpha}\) and \(h(p)\in U'_{\alpha'}\). Since
+\(h_{\alpha',\alpha} = f'_{\alpha'}\circ h\circ f_{\alpha}^{-1}\) is differentiable, the
+Jacobian matrix \(\text{Jac}_{h_{\alpha',\alpha}}(f_{\alpha}(p))\) has an associated
+real linear transformation
+\[ \text{d}h_{\alpha',\alpha}:\R^n\longrightarrow\R^{n'};\hspace{5px}\text{d}h_{\alpha',\alpha}(x)=\text{Jac}_{h_{\alpha',\alpha}}(f_{\alpha}(p))(x). \]
+It can be verified that this passes to equivalence classes to give a well-defiined linear tranformation
+\[ \text{d}h_p:T_pM\longrightarrow T_{h(p)}M'. \]
+
+\begin{definition}
+  Let \((M,\mathcal{U},\mathcal{F})\) be a manifold of dimension \(n\). A subset \(N\subseteq M\)
+  is a {\it submanifold of dimension \(k\)} if for every \(p\in N\) there is an open
+  neighbourhood \(U\in M\) of \(p\) and an n-chart \(f:U\longrightarrow V\) such that
+  \[ p\in f^{-1}(V\cup\R^k)=(N\cup U). \]
+\end{definition}
+
+The next result allows us to recognize submanifolds as inverse images of points under
+smooth mappings. \\
+
+\begin{theorem}[Implicit Function Theorem for Manifolds]
+  Let \(h:(M,\mathcal{U},\mathcal{F})\longrightarrow(M',\mathcal{U}',\mathcal{F}')\) be a smooth
+  map between manifolds of dimension \(n,n'\). Suppose that for some \(q\in M'\), 
+  \(\text{d}h_p:T_pM\longrightarrow T_{h(p)}M'\) is surjective for every \(p\in N=h^{-1}q\).
+  Then \(N\subseteq M\) is submanifold of dimension \(n-n'\) and the tangent space at
+  \(p\in N\) is given by \(T_pN=\text{ker d}h_p\).
+\end{theorem}
+An importnat application of implicit function theorem is to the following version of
+the inverse funciton theorem. \\
+
+\begin{theorem}[Inverse Function Theorem for Manifolds]
+  Let \(h:(M,\mathcal{U},\mathcal{F})\longrightarrow(M',\mathcal{U}',\mathcal{F}')\) be a smooth
+  map between manifolds of dimension \(n,n'\). Suppose that for some \(p\in M\),
+  \(\text{d}h_p:T_pM\longrightarrow T_{h(p)}M'\) is an isomorphism. Then there is an open
+  neighbourhood \(U\subseteq M\) of \(p\) and an open neighbourhood \(V\subseteq M'\)
+  of \(h(p)\) such that \(hU=V\) and the restiriction of \(h\) to the map \(h_1:U\longrightarrow V\)
+  is a diffeomorphism.
+\end{theorem}
+
+\section{Lie Groups}
+
+\begin{definition}
+  Let \(G\) be a smooth manifold which is also a topological group with multiplication map
+  \(mult:G\times G\longrightarrow G\) and inverse map \(inv:G\longrightarrow G\)
+  and view \(G\times G\) as the product manifold. \(G\) is a {\it Lie group} if
+  \(mult\) and \(inv\) are smooth maps.
+\end{definition}
+
+A closed subgroup \(H\le G\) that is also a submanifold is called a {\it Lie subgroup}
+of \(G\).
+
+For a Lie grorp \(G\) and an element \(g\in G\) there is a tangent space \(T_gG\)
+and when \(G\) is a matrix group this agrees with the tangent space defined earlier.
+We will use the notation \(\mathfrak{g}=T_IG\) for the tangent space at the identity.
+
+For a Lie group \(G\), let \(g\in G\). The following three functions are of particular
+importance.
+\begin{eqnarray*}
+  L_g:G &\longrightarrow& G;\hspace{5px}L_g(x)=gx, \\
+  R_g:G &\longrightarrow& G;\hspace{5px}R_g(x)=xg, \\
+  \chi_g:G &\longrightarrow& G;\hspace{5px}\chi_g(x)=gxg^{-1}
+\end{eqnarray*}
+
+\begin{proposition}
+  For each \(g\in G\), the maps \(L_g,R_g,\chi_g\) are diffeomorphisms with inverses
+  \(L_g^{-1}=L_{g^{-1}}\), \(R_g^{-1}=R_{g^{-1}}\), \(\chi_g^{-1}=\chi_{g^{-1}}\). \\
+\end{proposition}
+
+The conjugation map \(\chi_g\) fixes 1, so it induces a real linear isomorphism
+\[ Ad_g=\text{d}(\chi_g)_1:\mathfrak{g}\longrightarrow\mathfrak{g}. \]
+This is adjoint action of \(g\in G\) on \(\mathfrak{g}\). For a matrix group \(G\) this agrees with
+the adjoint action defined earlier. The following thoerem is an anlogue of Theorem \ref{thm:lie2}.
+\\
+
+\begin{theorem}
+  Let \(G,H\) be Lie groups and \(\varphi:G\longrightarrow H\) be a Lie homomorphism. then the
+  derivative is a homomorphism of Lie algebras. In particular, if \(G\le H\) is a Lie
+  subgroup, the inclusion map \(incl:G\longrightarrow H\) induces an injection of Lie algebras
+  \(\text{d }incl:\mathfrak{g}\longrightarrow\mathfrak{h}\).
+\end{theorem}
+
+\section{Some Examples of Lie Groups}
+
+The following results will be useful to determine Lie subgroups. \\
+
+\begin{proposition}[Left Transition Trick]
+  Let \(F:GL_n(\R)\longrightarrow M\) be a smooth funciton into a smooth manifold \(M\)
+  and suppose that \(B\in GL_n(\R)\) satisfies \(F(BC)=F(C)\) for all \(C\in GL_n(\R)\).
+  Let \(A\in GL_n(\R)\) with \(\text{d}F_A\) surjective. Then \(\text{d}F_{BA}\) is surjective. \\
+\end{proposition}
+
+\begin{proposition}[Identity Check Trick]
+  Let \(G\le GL_n(\R)\) be a matrix subgroup and M be a smooth manifold. Let
+  \(F:GL_n(\R)\longrightarrow M\) be a smooth funciton with \(F^{-1}q=G\) for some
+  \(q\in M\). Suppose that for every \(B\in G\), \(F(BC)=F(C)\) for all \(C\in GL_n(\R)\).
+  If \(\text{d}F_1\) is surjective then \(\text{d}F_A\) is surjective for all \(A\in G\)
+  and \(\text{ker d}F_A=A_g\).
+\end{proposition}
+
+Here we prove that some importaant matrix groups are also Lie groups.
+
+\begin{enumerate}
+  \item {\bf General Linear Group, \(GL_n(\K)\) when \(\K=\R\text{ or }\C\).}
+
+    We idenitfy \(M_n(\K)\) with \(\K^{n^2}\). For charts we take the open sets \(U\subseteq GL_n(\K)\)
+    and the identity function \(Id:U\longrightarrow U\). The tangent space at each point
+    \(A\in GL_n(\K)\) is \(M_n(\K)\). The \(mult\) and \(inv\) maps are obviously smooth
+    as they are defined by polynomial and rational functions between open subsets of \(M_n(\K)\).
+
+  \item {\bf Special Linear Group, \(SL_n(\K)\) when \(\K=\R\text{ or }\C\)}
+
+    We have \(SL_n(\K)=\det^{-1}\le GL_n(\K)\), where \(\det:GL_n(\K)\longrightarrow\K\) is
+    smooth. \(\K\) is a smooth manifold of dimension \(\dim_{\R}\K\) with tangent space
+    the vector space \(T_r\K=\K\) at each \(r\in\K\). In order to apply the implicit function
+    theorem, we must show that the derivative \(\text{d}\det_A:M_n(\K)\longrightarrow\K\)
+    is surjective for every \(A\in GL_n(\K)\). 
+
+    Consider a smooth cruve \(\alpha:(-\varepsilon,\varepsilon)\longrightarrow GL_n(\K)\) with
+    \(\alpha(0)=A\). The derivative \(\text{d}\det_a\) applied to \(\alpha'(0)\)
+    can be found using the formula
+    \[ \text{d det}_A(\alpha'(0))=\frac{\text{d}\det\alpha(t)}{\text{d}t|_{t=0}} \]
+    The modified curve
+    \[ \alpha_0:(-\varepsilon,\varepsilon)\longrightarrow GL_n(\K);\hspace{5px}\alpha_0(t)=A^{-1}\alpha(t) \]
+    satisfies \(\alpha_0(0)=I\), which implies that
+    \[ \text{d det}_A(\alpha'_0(0))=\frac{\text{d}\det(A\alpha_0(t))}{\text{d}t|_{t=0}}=\det A\text{tr}\alpha'_0(0). \]
+    So \(\text{d}\det_A\) is the linear transformation
+    \[ \text{d det}_A:M_n(\K)\longrightarrow\K;\hspace{5px}\text{d det}_A(X)=(\det A)\text{tr}(A^{-1}X). \]
+
+    The kernel of \(\text{d}\det_A\) is \(A\mathfrak{sl}_n(\K)\) and it is also surjective since
+    tr is. Hence \(SL_n(\K)\) is a submanifold and so is a Lie subgroup.
+
+  \item {\bf Orthogonal Group, \(O(n)\).}
+
+    We can specify \(O(n)\subseteq GL_n(\R)\) as the solution set of a family of polynomial
+    equations in \(n^2\) variables arising from the equation \(A^TA=I\). In fact, the following
+    equatins in the entries of the matrix \(A=[a_{ij}]\) are sufficient:
+    \[ \sum_{k=1}^n a^2_{kr}-1=0\hspace{3px}(1\le r\le n),\hspace{5px}\sum_{k=1}^na_{kr}a_{ks}=0\hspace{3px}(1\le r<s\le n).\]
+    Notice that there are \(n(n+1)/2\) of these equations. We can combine the left-hand
+    sides of these to give the function \(F:GL_n(\R)\longrightarrow\R^{n(n+1)/2}\),
+    \[ F([a_{ij}])=\sum_{k=1}^n \left[\begin{array}{c} a_{k1}^2-1 \\ \vdots \\ a^2_{kn}-1 \\ a_{k1}a_{k2} \\ \vdots \\ a_{k1}a_{kn} \\ \vdots \\ a_{k(n-1)}a_{kn} \end{array}\right] \]
+    By the identity check trick, considering the case \(A=I\), we can show that the rank of
+    the Jacobian matrix is \(n(n+1)/2\), so \(\text{d}F_I\) is surjective. It is also true that
+    \[ \text{ker d}F_I=Sk-Sym_n(\R)=\mathfrak{o}(n). \]
+\end{enumerate}
+
+\section{Matrix Groups are Lie Groups}
+
+In the following section, our goal will be to prove an important result. \\
+
+\begin{theorem}
+  let \(G\subseteq GL_n(\R)\) be a matrix subgroup. Then \(G\) is a Lie subgroup
+  of \(GL_n(\R)\).
+  \label{thm:mglg}
+\end{theorem}
+
+We will need these important results. \\
+
+\begin{theorem}
+  For \(U,V\in M_n(\R)\) we have the following formulas
+  \begin{eqnarray*}
+    \exp(U+V)&=&\lim_{r\rightarrow\infty}\left(\exp\left(\frac{1}{r}U\right)\exp\left(\frac{1}{r}V\right)\right)^r \\
+    \exp([U,V])&=&\lim_{r\rightarrow\infty}\left(\exp\left(\frac{1}{r}U\right)\exp\left(\frac{1}{r}V\right)\exp\left(\frac{-1}{r}U\right)\exp\left(\frac{-1}{r}V\right)\right)^{r^2}
+  \end{eqnarray*}
+\end{theorem}
+
+Let \(G\le GL_n(\R)\) be a matrix subgroup, and let
+\[ \tilde{\mathfrak{g}}=\{A\in M_n(\R):\forall t\in\R,\exp(tA)\in G\}. \]
+
+\begin{theorem}
+  \(\tilde{\mathfrak{g}}\) is a real Lie subalgebra of \(\mathfrak{g}\).
+\end{theorem}
+
+\begin{proof}
+  Let \(U\in\tilde{\mathfrak{g}}\). Then the curve
+  \[ \gamma:\R\longrightarrow G;\hspace{5px}\gamma(t)=\exp(tU), \]
+  has \(\gamma(0)=I\) and \(\gamma'(0)=U\), hence \(U\in\mathfrak{g}\).
+\end{proof}
+
+Eventually we will see that \(\tilde{\mathfrak{g}}=\mathfrak{g}\).
+We will need a technical result. \\
+
+\begin{lemma}
+  Let \(\{A_n\in\exp^{-1}G_{n\ge1}\) and \(\{s_n\in\R\}_{n\ge1}\) be sequences for which
+  \(||A_n||\rightarrow 0\) ans \(s_nA_n\rightarrow A\in M_n(\R)\) as \(n\rightarrow\infty\).
+  Then \(A\in\tilde{\mathfrak{g}}\). \\
+\end{lemma}
+
+Choose a complimentary subspace \(\mathfrak{w}\) to \(\tilde{\mathfrak{g}}\) in \(\mathfrak{gl}_n(\R)\),
+that is, any vector subspace such that
+\begin{eqnarray*}
+  \tilde{\mathfrak{g}}+\mathfrak{w}&=&M_n(\R), \\
+  \dim\tilde{\mathfrak{g}}+\dim\mathfrak{w}&=&\dim M_n(\R)=n^2.
+\end{eqnarray*}
+
+This gives a direct sum decomposition of \(M_n(\R)\), so every element \(X\in M_n(\R)\)
+has a unique expression of the form
+\[ X=U+V\hspace{5px}(U\in\tilde{\mathfrak{g}},V\in\mathfrak{w}). \]
+Conisder the map
+\[ \phi:M_n(\R)\longrightarrow GL_n(\R);\hspace{5px}\phi(U+V)=\exp(U)\exp(V)\hspace{3px}(U\in\tilde{\mathfrak{g}},V\in\mathfrak{w}). \]
+
+\(\phi\) is a smooth function which maps 0 to \(I\). Notice that the factor \(\exp(U)\) is in
+\(G\). Conisder the derivative at \(O\),
+\[ \text{d}\phi_O:M_n(\R)\longrightarrow\mathfrak{gl}_n(\R)=M_n(\R). \]
+To determine \(\text{d}\phi_0(A+B)\), where \(A\in\tilde{\mathfrak{g}}\) and \(B\in\mathfrak{w}\),
+we differentiate the curve \(t\mapsto\phi(t(A+B))\) at t=0. Assuming that \(A,B\) are small
+enough for small \(t\in\R\), there is unique \(C(t)\) depending on \(t\) for which
+\[ \phi(t(A+B))=\exp(C(t)). \]
+From this we obtain
+\[ \frac{\text{d}}{\text{d}t}\phi(t(A+B))|_{t=0)} = \frac{\text{d}}{\text{d}t}\exp(C(t))|_{t=0} = A+B, \]
+By linearity, for small \(A,B\),
+\[ \text{d}\phi_0(A+B)=A+B, \]
+So \(\text{d}\phi_0\) is the identity function on \(M_n(\R)\). By the inverse function theorem,
+\(\phi\) is a difefomorphism onto its image when restricted to a small neighbourhood of \(O\),
+which we take as an open disc \(N_{M_n(\K)}(O;\delta)\) for some \(\delta>0\). thus the restriction of
+\(\phi\) to
+\[ \phi_1:N_{M_n(\K)}(O;\delta)\longrightarrow\phi N_{M_n(\K)}(O;\delta) \]
+is a diffeomorphism.
+
+Now we must show that \(\phi\) maps some open subset of \(N_{M_n(\K)}(O;\delta)\cup\tilde{\mathfrak{g}}\) containing
+\(O\) onto an open neighbourhood of \(I\) in \(G\). Suppose not; then there is a sequence
+of elements \(U_n\in G\) with \(U_n\rightarrow I\) as \(n\rightarrow\infty\) but \(U_n\notin\phi\tilde{\mathfrak{g}}\).
+For large enough \(n\), \(U_n\in\phi N_{M_n(\K)}(O;\delta)\), hence the uniqye elements
+\(A_n\in\tilde{\mathfrak{g}}\) and \(B_n\in\mathfrak{w}\) with \(\phi(A_n+B_n)=U_n\).
+
+Notice that \(B_n\ne O\) since otherwise \(U_n\in\phi\tilde{\mathfrak{g}}\). As \(\phi_1\) is
+a diffeomorphism, \(A_n+B_n\rightarrow O\) and this implies that \(A_n\rightarrow O\) and
+\(B_n\rightarrow O\). By definition of \(\phi\),
+\[ \exp(B_n)=\exp(A_n)^{-1}U_n\in G, \]
+hence \(B_n\in\exp^{-1}G\).
+
+Consider the elements \(\overline{B}_n=\frac{1}{||B||}B_n\) of unit norm. Each \(\overline{B}_n\)
+is in the unit sphere in \(M_n(\R)\), which is compact hence there is a convergent subsequence
+of \(\{\overline{B}_n\}\). By renumbering the sequence, we can assume that \(\overline{B}\rightarrow B\)
+as \(n\rightarrow\infty\), where \(||B||=1\), which implies that \(B\in\tilde{\mathfrak{g}}\).
+But each \(B_n\) is in \(\mathfrak{w}\), so \(B\) must be too. thus \(B\in\tilde{\mathfrak{g}}\cup\mathfrak{w}\),
+which is a contradiction to the fact that \(B\ne O\).
+
+So there must be an open disc
+\[ N_{\tilde{\mathfrak{g}}}(O;\delta_1)=N_{M_n(\R)}(O;\delta_1)\cup\tilde{\mathfrak{g}} \]
+which is mapped by \(\phi\) onto an open neighbourhood of \(I\) in \(G\). So the restriction
+of \(\phi\) to this open disc is a local diffeomorphism at \(O\). The inverse map gives
+a chart for \(GL_n(\R)\) at \(I\). We can use left translation to move this chart to
+a new chart at any other point \(U\in G\).
+
+So we have shown that \(G\le GL_n(\R)\) is a Lie subgroup, proving Theorem \ref{thm:mglg}.
+
+
+\[ \blacktriangle \blacktriangledown \blacktriangle \]
