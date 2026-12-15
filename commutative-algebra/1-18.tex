@@ -1,0 +1,68 @@
+\documentclass[a4paper, 11pt]{amsart}
+
+\input{../preamble.tex}
+
+\usepackage{geometry}
+
+\geometry{
+  left = 2cm,
+  right = 2cm,
+  top = 3cm,
+  bottom = 3cm
+}
+
+\title{Introduction to Commutative Algebra}
+\author{Tejaswi}
+\date{16-12-2026}
+
+\begin{document}
+\maketitle
+
+\section{Rings and Ideals}
+\begin{itemize}
+\item[{\bf 18}.] For psychological reasons it is sometimes convenient to denote a prime ideal of \(A\)
+by a letter such as \(x\) or \(y\) when thinking of it as a point of \(X=\text{Spec}(A)\). When
+thinking of \(x\) as a prime ideal of \(A\), we denote it by \(\mathfrak{p}_x\)(logically, of course
+it is the same thing). Show that
+
+\begin{enumerate}[label=\roman*)]
+\item \(\overline{\{x\}} = V(\mathfrak{p}_x)\);
+
+\item the set \(\{x\}\) is closed (we say that \(x\) is a ``closed point") in
+\(\text{Spec}(A) \Leftrightarrow \mathfrak{p}_x\) is maximal;
+
+\item \(y\in\overline{\{x\}} \Leftrightarrow \mathfrak{p}_x\subseteq\mathfrak{p}_y\);
+
+\item \(X\) is a \(T_0\)-space (this means that if \(x,y\) are distinct points of \(X\), then
+either there is a neighbourhood of \(x\) which does not contain \(y\), or else there is a
+neighbourhood of \(y\) which does not contain \(x\)).
+\end{enumerate}
+
+\item[{\it Soln}.]
+\begin{enumerate}[label=\roman*)]
+\item Let \(\{V_i\}_{i\in I}\) be the set of all closed sets containing \(\mathfrak{p}_x\). We know
+that \(\overline{\{x\}}=\bigcap_{i\in I}V_i\), hence it suffices to prove that
+\[\bigcap_{i\in I}V_i = V(\mathfrak{p}_x).\]
+(\(\subseteq\)) Any set \(E\subseteq\mathfrak{p}_x\) is also a subset of every \(\mathfrak{q}\in V(\mathfrak{p}_x)\),
+hence \(\bigcap_{i\in I}V_i\subseteq V(\mathfrak{p}_x)\).\par
+(\(\supseteq\)) The set  \(V(\mathfrak{p}_x)\) is closed and contains \(\mathfrak{p}_x\). Hence
+\(V(\mathfrak{p}_x)\in\{V_i\}_{i\in I}\), and \(V(\mathfrak{p}_x)\subseteq \bigcap_{i\in I}V_i\).\par
+
+\item (\(\Rightarrow\)) Suppose \(\{x\}\) is a closed set. Then \(\{x\}=\overline{\{x\}}=V(\mathfrak{p}_x)\),
+hence the only prime ideal containing \(\mathfrak{p}_x\) is \(\mathfrak{p}_x\) itself. Hence
+\(\mathfrak{p}_x\) is maximal.\par
+(\(\Leftarrow\)) Suppose \(\mathfrak{p}_x\) is maximal. Then \(V(\mathfrak{p}_x)=\{\mathfrak{p}_x\}\),
+hence \(\{x\}\) is closed.
+
+\item Logically, \(y\in\overline{\{x\}}\) is the same thing as \(\mathfrak{p}_y\in V(\mathfrak{p}_x)\).
+Hence \(\mathfrak{p}_x\subseteq\mathfrak{p}_y\).
+
+\item Let \(\mathfrak{p}_x\) and \(\mathfrak{p}_y\) be distinct prime ideals of \(A\). Without
+loss of generality, let \(t\) be an element of \(\mathfrak{p}_x\) such that \(t\notin\mathfrak{p}_y\).
+Consider the open set \(X_t=X\smallsetminus V(t)\).\par
+The ideal \(\mathfrak{p}_x\) contains \(t\), hence \(\mathfrak{p}_x\in V(t) \Rightarrow \mathfrak{p}_x\notin X_t\).
+Since \(t\notin\mathfrak{p}_y\), \(\mathfrak{p}_y\notin V(t)\). Hence \(\mathfrak{p}_y\in X_t\),
+and \(X_t\) is the required neighbourhood.
+\end{enumerate}
+\end{itemize}
+\end{document}
