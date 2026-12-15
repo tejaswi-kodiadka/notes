@@ -1,0 +1,37 @@
+\documentclass[a4paper,11pt]{report}
+
+\input{../preamble.tex}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Ps}{\mathbb{P}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\D}{\mathbb{D}}
+
+\renewcommand\bibname{References}
+
+\title{\Huge\textbf{Matrix Groups}}
+\author{Tejaswi Kodiadka\\ Supervisor : Prof. Anupam Singh}
+\date{Summer 2026}
+
+\begin{document}
+
+\maketitle
+
+\pagenumbering{roman}
+
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic}
+
+\input{chapters/matrixgroups.tex}
+\input{chapters/exp.tex}
+\input{chapters/quaternions.tex}
+\input{chapters/liealgebras.tex}
+\input{chapters/liegroups.tex}
+
+\nocite{baker, tapp}
+\bibliographystyle{amsalpha}
+\bibliography{ref}
+
+\end{document}
