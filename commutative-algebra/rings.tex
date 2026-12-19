@@ -1,4 +1,4 @@
-\documentclass[a4paper, 11pt]{amsart}
+\documentclass[a4paper, 11pt]{amsproc}
 
 \input{../preamble.tex}
 
@@ -43,10 +43,11 @@ neighbourhood of \(y\) which does not contain \(x\)).
 \item Let \(\{V_i\}_{i\in I}\) be the set of all closed sets containing \(\mathfrak{p}_x\). We know
 that \(\overline{\{x\}}=\bigcap_{i\in I}V_i\), hence it suffices to prove that
 \[\bigcap_{i\in I}V_i = V(\mathfrak{p}_x).\]
-(\(\subseteq\)) Any set \(E\subseteq\mathfrak{p}_x\) is also a subset of every \(\mathfrak{q}\in V(\mathfrak{p}_x)\),
-hence \(\bigcap_{i\in I}V_i\subseteq V(\mathfrak{p}_x)\).\par
-(\(\supseteq\)) The set  \(V(\mathfrak{p}_x)\) is closed and contains \(\mathfrak{p}_x\). Hence
-\(V(\mathfrak{p}_x)\in\{V_i\}_{i\in I}\), and \(V(\mathfrak{p}_x)\subseteq \bigcap_{i\in I}V_i\).\par
+(\(\subseteq\)) The set  \(V(\mathfrak{p}_x)\) is closed and contains \(\mathfrak{p}_x\). Hence
+\(V(\mathfrak{p}_x)\in\{V_i\}_{i\in I}\), and \( \bigcap_{i\in I}V_i\subseteq V(\mathfrak{p}_x)\).\par
+(\(\supseteq\)) Any set \(E\subseteq\mathfrak{p}_x\) is also a subset of every \(\mathfrak{q}\in V(\mathfrak{p}_x)\),
+hence \(\mathfrak{p}_x\in V_i \Rightarrow \mathfrak{q}\in V_i\). Since
+\(\mathfrak{p}_x\in\bigcap_{i\in I}V_i,\) we can say \( V(\mathfrak{p}_x)\subseteq\bigcap_{i\in I}V_i\).\par
 
 \item (\(\Rightarrow\)) Suppose \(\{x\}\) is a closed set. Then \(\{x\}=\overline{\{x\}}=V(\mathfrak{p}_x)\),
 hence the only prime ideal containing \(\mathfrak{p}_x\) is \(\mathfrak{p}_x\) itself. Hence
@@ -55,7 +56,7 @@ hence the only prime ideal containing \(\mathfrak{p}_x\) is \(\mathfrak{p}_x\) i
 hence \(\{x\}\) is closed.
 
 \item Logically, \(y\in\overline{\{x\}}\) is the same thing as \(\mathfrak{p}_y\in V(\mathfrak{p}_x)\).
-Hence \(\mathfrak{p}_x\subseteq\mathfrak{p}_y\).
+Hence \(y\in\overline{\{x\}} \Leftrightarrow \mathfrak{p}_x\subseteq\mathfrak{p}_y\).
 
 \item Let \(\mathfrak{p}_x\) and \(\mathfrak{p}_y\) be distinct prime ideals of \(A\). Without
 loss of generality, let \(t\) be an element of \(\mathfrak{p}_x\) such that \(t\notin\mathfrak{p}_y\).
